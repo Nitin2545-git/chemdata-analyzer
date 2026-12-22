@@ -1,0 +1,37 @@
+id,name,formula,category,molecular_weight,melting_point_c,boiling_point_c,ph_approx,water_solubility,hazard_level,common_use
+1,Water,H2O,Inorganic,18.02,0.0,100.0,7.0,High,Low,Universal solvent
+2,Hydrochloric Acid,HCl,Acid,36.46,-114.2,-85.1,1.0,High,High,Lab reagent and pH control
+3,Sulfuric Acid,H2SO4,Acid,98.08,10.3,337.0,1.0,High,High,Batteries and fertilizer production
+4,Nitric Acid,HNO3,Acid,63.01,-42.0,83.0,1.0,High,High,Fertilizers and chemical synthesis
+5,Acetic Acid,CH3COOH,Acid,60.05,16.6,117.9,2.9,High,Medium,Vinegar and organic reagent
+6,Formic Acid,HCOOH,Acid,46.03,8.4,100.8,2.4,High,High,Preservative and leather processing
+7,Citric Acid,C6H8O7,Acid,192.12,153.0,,2.1,High,Low,Food additive and chelating agent
+8,Sodium Hydroxide,NaOH,Base,40.0,318.0,1388.0,13.0,High,High,Soap making and drain cleaner
+9,Potassium Hydroxide,KOH,Base,56.11,360.0,1327.0,13.0,High,High,Electrolyte and liquid soap
+10,Ammonia,NH3,Base,17.03,-77.7,-33.3,11.1,High,High,Fertilizers and cleaning solutions
+11,Calcium Hydroxide,Ca(OH)2,Base,74.09,580.0,,12.4,Low,Medium,Water treatment and mortar
+12,Sodium Carbonate,Na2CO3,Base,105.99,851.0,1600.0,11.6,High,Medium,Glass making and water softener
+13,Sodium Chloride,NaCl,Salt,58.44,801.0,1465.0,7.0,High,Low,Table salt and food preservation
+14,Potassium Chloride,KCl,Salt,74.55,770.0,1420.0,7.0,High,Low,Fertilizer and salt substitute
+15,Calcium Chloride,CaCl2,Salt,110.98,772.0,1935.0,7.0,High,Medium,De-icing and desiccant
+16,Sodium Sulfate,Na2SO4,Salt,142.04,884.0,1429.0,7.0,High,Low,Detergents and paper pulping
+17,Sodium Bicarbonate,NaHCO3,Salt,84.01,50.0,,8.3,Moderate,Low,Baking soda and antacid
+18,Potassium Nitrate,KNO3,Salt,101.1,334.0,,7.0,High,Medium,Fertilizers and food curing
+19,Ammonium Chloride,NH4Cl,Salt,53.49,338.0,520.0,5.1,High,Medium,Dry-cell batteries and flux
+20,Calcium Carbonate,CaCO3,Salt,100.09,825.0,,,Insoluble,Low,Limestone and antacid tablets
+21,Methanol,CH3OH,Organic,32.04,-97.6,64.7,7.0,High,High,Fuel and industrial solvent
+22,Ethanol,C2H5OH,Organic,46.07,-114.1,78.4,7.0,High,Medium,Antiseptic and beverage alcohol
+23,Acetone,C3H6O,Organic,58.08,-94.9,56.1,,High,Medium,Lab solvent and cleaner
+24,Benzene,C6H6,Organic,78.11,5.5,80.1,,Low,High,Industrial organic feedstock
+25,Toluene,C7H8,Organic,92.14,-95.0,110.6,,Insoluble,High,Paint thinner and solvent
+26,Chloroform,CHCl3,Organic,119.38,-63.5,61.2,,Low,High,Laboratory extraction solvent
+27,Glycerol,C3H8O3,Organic,92.09,17.8,290.0,7.0,High,Low,Cosmetics and pharmaceuticals
+28,Glucose,C6H12O6,Organic,180.16,146.0,,7.0,High,Low,Cellular energy and food science
+29,Sucrose,C12H22O11,Organic,342.3,186.0,,7.0,High,Low,Table sugar and sweetener
+30,Urea,CH4N2O,Organic,60.06,133.0,,7.0,High,Low,Nitrogen fertilizer and skin care
+31,Methane,CH4,Organic,16.04,-182.5,-161.5,,Insoluble,Medium,Natural gas fuel
+32,Hydrogen Peroxide,H2O2,Inorganic,34.01,-0.4,150.2,4.5,High,Medium,Antiseptic and bleaching agent
+33,Oxygen,O2,Inorganic,32.0,-218.8,-183.0,,Low,Low,Respiration and combustion
+34,Nitrogen,N2,Inorganic,28.01,-210.0,-195.8,,Low,Low,Inert gas and ammonia synthesis
+35,Iron(III) Oxide,Fe2O3,Inorganic,159.69,1565.0,,,Insoluble,Low,Pigment and iron smelting
+36,Silicon Dioxide,SiO2,Inorganic,60.08,1710.0,2950.0,,Insoluble,Low,Glass and semiconductors

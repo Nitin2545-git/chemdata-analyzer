@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChemData Analyzer — Nitin Agarwal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Color overrides from config.py */
+    :root {
+      --primary: #0f766e;
+      --accent: #0d9488;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>ChemData Analyzer</h1>
+          <p>Chemical Compound Properties &amp; Safety Summary (Python • SQL • Pandas • NumPy)</p>
+        </div>
+        <div class="author-badge">Built by Nitin Agarwal</div>
+      </div>
+      <div class="rules-bar">
+        <span class="rule-pill">Room Temp: 25 °C</span>
+        <span class="rule-pill">Acidic: pH &lt; 6.5</span>
+        <span class="rule-pill">Basic: pH &gt; 7.5</span>
+        <span class="rule-pill">Heavy MW: &ge; 100 g/mol</span>
+        <span class="rule-pill">Updated: 22 Dec 2026, 04:45 PM</span>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Compounds</div>
+        <div class="kpi-value">36</div>
+        <div class="kpi-note">10 heavy (&ge; 100 g/mol)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Molecular Weight</div>
+        <div class="kpi-value">82.28</div>
+        <div class="kpi-note">g/mol (Median: 61.55)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">High Hazard</div>
+        <div class="kpi-value">11</div>
+        <div class="kpi-note">Require careful lab handling</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Acids / Bases</div>
+        <div class="kpi-value">8 / 6</div>
+        <div class="kpi-note">Based on approximate aqueous pH</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Missing Data Handled</div>
+        <div class="kpi-value">19</div>
+        <div class="kpi-note">9 BP &bull; 10 pH blank values</div>
+      </div>
+    </section>
+
+    <!-- Bar Charts -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>Compounds by Category (SQL GROUP BY)</h2>
+        <p class="subtitle">Count of chemical compounds in each group</p>
+        <div class="bar-list">
+          
+            <div class="bar-row">
+              <span>Organic</span>
+              <div class="bar-track">
+                <div class="bar-fill " style="width: 30.6%;"></div>
+              </div>
+              <span class="bar-count">11</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Salt</span>
+              <div class="bar-track">
+                <div class="bar-fill " style="width: 22.2%;"></div>
+              </div>
+              <span class="bar-count">8</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Inorganic</span>
+              <div class="bar-track">
+                <div class="bar-fill " style="width: 16.7%;"></div>
+              </div>
+              <span class="bar-count">6</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Acid</span>
+              <div class="bar-track">
+                <div class="bar-fill " style="width: 16.7%;"></div>
+              </div>
+              <span class="bar-count">6</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Base</span>
+              <div class="bar-track">
+                <div class="bar-fill " style="width: 13.9%;"></div>
+              </div>
+              <span class="bar-count">5</span>
+            </div>
+            
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Physical State at 25 °C (NumPy)</h2>
+        <p class="subtitle">Calculated from melting point and boiling point</p>
+        <div class="bar-list">
+          
+            <div class="bar-row">
+              <span>Solid</span>
+              <div class="bar-track">
+                <div class="bar-fill " style="width: 50.0%;"></div>
+              </div>
+              <span class="bar-count">18</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Liquid</span>
+              <div class="bar-track">
+                <div class="bar-fill " style="width: 36.1%;"></div>
+              </div>
+              <span class="bar-count">13</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Gas</span>
+              <div class="bar-track">
+                <div class="bar-fill " style="width: 13.9%;"></div>
+              </div>
+              <span class="bar-count">5</span>
+            </div>
+            
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Hazard Level Breakdown (SQL GROUP BY)</h2>
+        <p class="subtitle">Lab safety classification</p>
+        <div class="bar-list">
+          
+            <div class="bar-row">
+              <span>High</span>
+              <div class="bar-track">
+                <div class="bar-fill high" style="width: 30.6%;"></div>
+              </div>
+              <span class="bar-count">11</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Medium</span>
+              <div class="bar-track">
+                <div class="bar-fill medium" style="width: 27.8%;"></div>
+              </div>
+              <span class="bar-count">10</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Low</span>
+              <div class="bar-track">
+                <div class="bar-fill low" style="width: 41.7%;"></div>
+              </div>
+              <span class="bar-count">15</span>
+            </div>
+            
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Aqueous pH Nature (NumPy)</h2>
+        <p class="subtitle">Using thresholds from config.py</p>
+        <div class="bar-list">
+          
+            <div class="bar-row">
+              <span>Neutral</span>
+              <div class="bar-track">
+                <div class="bar-fill neutral" style="width: 33.3%;"></div>
+              </div>
+              <span class="bar-count">12</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>N/A</span>
+              <div class="bar-track">
+                <div class="bar-fill muted" style="width: 27.8%;"></div>
+              </div>
+              <span class="bar-count">10</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Acidic</span>
+              <div class="bar-track">
+                <div class="bar-fill acidic" style="width: 22.2%;"></div>
+              </div>
+              <span class="bar-count">8</span>
+            </div>
+            
+
+            <div class="bar-row">
+              <span>Basic</span>
+              <div class="bar-track">
+                <div class="bar-fill basic" style="width: 16.7%;"></div>
+              </div>
+              <span class="bar-count">6</span>
+            </div>
+            
+        </div>
+      </div>
+    </section>
+
+    <!-- SQL Table & NumPy Stats -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>Category Summary (SQL Query)</h2>
+        <p class="subtitle">AVG, MIN, and MAX molecular weight (g/mol)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Count</th>
+                <th>Avg MW</th>
+                <th>Min MW</th>
+                <th>Max MW</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            <tr>
+              <td><strong>Organic</strong></td>
+              <td>11</td>
+              <td>101.50</td>
+              <td>16.04</td>
+              <td>342.30</td>
+            </tr>
+            
+
+            <tr>
+              <td><strong>Salt</strong></td>
+              <td>8</td>
+              <td>90.59</td>
+              <td>53.49</td>
+              <td>142.04</td>
+            </tr>
+            
+
+            <tr>
+              <td><strong>Inorganic</strong></td>
+              <td>6</td>
+              <td>55.30</td>
+              <td>18.02</td>
+              <td>159.69</td>
+            </tr>
+            
+
+            <tr>
+              <td><strong>Acid</strong></td>
+              <td>6</td>
+              <td>82.63</td>
+              <td>36.46</td>
+              <td>192.12</td>
+            </tr>
+            
+
+            <tr>
+              <td><strong>Base</strong></td>
+              <td>5</td>
+              <td>58.64</td>
+              <td>17.03</td>
+              <td>105.99</td>
+            </tr>
+            
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Numerical Summary (NumPy)</h2>
+        <p class="subtitle">Key distribution numbers across the dataset</p>
+        <div class="stat-grid">
+          <div class="stat-item"><div class="label">MW Mean</div><div class="val">82.28 g/mol</div></div>
+          <div class="stat-item"><div class="label">MW Median</div><div class="val">61.55 g/mol</div></div>
+          <div class="stat-item"><div class="label">MW Std Dev</div><div class="val">61.68 g/mol</div></div>
+          <div class="stat-item"><div class="label">MW 75th Percentile</div><div class="val">100.34 g/mol</div></div>
+          <div class="stat-item"><div class="label">MW Min / Max</div><div class="val">16.04 / 342.3</div></div>
+          <div class="stat-item"><div class="label">pH Mean (Range)</div><div class="val">6.67 (1.0–13.0)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top-N Lists -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>Top 5 Heaviest Compounds</h2>
+        <p class="subtitle">Highest molecular weight (g/mol)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Formula</th><th>Category</th><th>MW</th><th>State</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sucrose</td><td class="formula">C12H22O11</td><td>Organic</td><td>342.30</td><td>Solid</td></tr>
+<tr><td>Citric Acid</td><td class="formula">C6H8O7</td><td>Acid</td><td>192.12</td><td>Solid</td></tr>
+<tr><td>Glucose</td><td class="formula">C6H12O6</td><td>Organic</td><td>180.16</td><td>Solid</td></tr>
+<tr><td>Iron(III) Oxide</td><td class="formula">Fe2O3</td><td>Inorganic</td><td>159.69</td><td>Solid</td></tr>
+<tr><td>Sodium Sulfate</td><td class="formula">Na2SO4</td><td>Salt</td><td>142.04</td><td>Solid</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Top 5 Strongest Acids</h2>
+        <p class="subtitle">Lowest approximate aqueous pH</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Formula</th><th>pH</th><th>Hazard</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Hydrochloric Acid</td><td class="formula">HCl</td><td>1.0</td><td><span class="badge badge-high">High</span></td></tr>
+<tr><td>Sulfuric Acid</td><td class="formula">H2SO4</td><td>1.0</td><td><span class="badge badge-high">High</span></td></tr>
+<tr><td>Nitric Acid</td><td class="formula">HNO3</td><td>1.0</td><td><span class="badge badge-high">High</span></td></tr>
+<tr><td>Citric Acid</td><td class="formula">C6H8O7</td><td>2.1</td><td><span class="badge badge-low">Low</span></td></tr>
+<tr><td>Formic Acid</td><td class="formula">HCOOH</td><td>2.4</td><td><span class="badge badge-high">High</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Searchable Table -->
+    <section class="card">
+      <h2>All Compounds Explorer (<span id="visible-count">36</span> of 36)</h2>
+      <p class="subtitle">Type a name, formula, or filter by category, hazard, or state. Approximate aqueous pH is shown for soluble compounds (blank where not applicable).</p>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search by name, formula, or use (e.g., Acid, H2SO4, solvent)...">
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="Acid">Acid</option>
+<option value="Base">Base</option>
+<option value="Inorganic">Inorganic</option>
+<option value="Organic">Organic</option>
+<option value="Salt">Salt</option>
+        </select>
+        <select id="hazardFilter">
+          <option value="">All Hazard Levels</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="stateFilter">
+          <option value="">All States</option>
+          <option value="Solid">Solid</option>
+          <option value="Liquid">Liquid</option>
+          <option value="Gas">Gas</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table id="compoundsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Formula</th>
+              <th>Category</th>
+              <th>MW (g/mol)</th>
+              <th>State</th>
+              <th>MP</th>
+              <th>BP</th>
+              <th>pH</th>
+              <th>Nature</th>
+              <th>Hazard</th>
+              <th>Common Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr data-category="Inorganic" data-hazard="Low" data-state="Liquid">
+              <td>1</td>
+              <td><strong>Water</strong></td>
+              <td class="formula">H2O</td>
+              <td>Inorganic</td>
+              <td>18.02</td>
+              <td>Liquid</td>
+              <td>0.0 °C</td>
+              <td>100.0 °C</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Universal solvent</td>
+            </tr>
+            
+
+            <tr data-category="Acid" data-hazard="High" data-state="Gas">
+              <td>2</td>
+              <td><strong>Hydrochloric Acid</strong></td>
+              <td class="formula">HCl</td>
+              <td>Acid</td>
+              <td>36.46</td>
+              <td>Gas</td>
+              <td>-114.2 °C</td>
+              <td>-85.1 °C</td>
+              <td>1.0</td>
+              <td><span class="badge badge-acidic">Acidic</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Lab reagent and pH control</td>
+            </tr>
+            
+
+            <tr data-category="Acid" data-hazard="High" data-state="Liquid">
+              <td>3</td>
+              <td><strong>Sulfuric Acid</strong></td>
+              <td class="formula">H2SO4</td>
+              <td>Acid</td>
+              <td>98.08</td>
+              <td>Liquid</td>
+              <td>10.3 °C</td>
+              <td>337.0 °C</td>
+              <td>1.0</td>
+              <td><span class="badge badge-acidic">Acidic</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Batteries and fertilizer production</td>
+            </tr>
+            
+
+            <tr data-category="Acid" data-hazard="High" data-state="Liquid">
+              <td>4</td>
+              <td><strong>Nitric Acid</strong></td>
+              <td class="formula">HNO3</td>
+              <td>Acid</td>
+              <td>63.01</td>
+              <td>Liquid</td>
+              <td>-42.0 °C</td>
+              <td>83.0 °C</td>
+              <td>1.0</td>
+              <td><span class="badge badge-acidic">Acidic</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Fertilizers and chemical synthesis</td>
+            </tr>
+            
+
+            <tr data-category="Acid" data-hazard="Medium" data-state="Liquid">
+              <td>5</td>
+              <td><strong>Acetic Acid</strong></td>
+              <td class="formula">CH3COOH</td>
+              <td>Acid</td>
+              <td>60.05</td>
+              <td>Liquid</td>
+              <td>16.6 °C</td>
+              <td>117.9 °C</td>
+              <td>2.9</td>
+              <td><span class="badge badge-acidic">Acidic</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Vinegar and organic reagent</td>
+            </tr>
+            
+
+            <tr data-category="Acid" data-hazard="High" data-state="Liquid">
+              <td>6</td>
+              <td><strong>Formic Acid</strong></td>
+              <td class="formula">HCOOH</td>
+              <td>Acid</td>
+              <td>46.03</td>
+              <td>Liquid</td>
+              <td>8.4 °C</td>
+              <td>100.8 °C</td>
+              <td>2.4</td>
+              <td><span class="badge badge-acidic">Acidic</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Preservative and leather processing</td>
+            </tr>
+            
+
+            <tr data-category="Acid" data-hazard="Low" data-state="Solid">
+              <td>7</td>
+              <td><strong>Citric Acid</strong></td>
+              <td class="formula">C6H8O7</td>
+              <td>Acid</td>
+              <td>192.12</td>
+              <td>Solid</td>
+              <td>153.0 °C</td>
+              <td>—</td>
+              <td>2.1</td>
+              <td><span class="badge badge-acidic">Acidic</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Food additive and chelating agent</td>
+            </tr>
+            
+
+            <tr data-category="Base" data-hazard="High" data-state="Solid">
+              <td>8</td>
+              <td><strong>Sodium Hydroxide</strong></td>
+              <td class="formula">NaOH</td>
+              <td>Base</td>
+              <td>40.00</td>
+              <td>Solid</td>
+              <td>318.0 °C</td>
+              <td>1388.0 °C</td>
+              <td>13.0</td>
+              <td><span class="badge badge-basic">Basic</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Soap making and drain cleaner</td>
+            </tr>
+            
+
+            <tr data-category="Base" data-hazard="High" data-state="Solid">
+              <td>9</td>
+              <td><strong>Potassium Hydroxide</strong></td>
+              <td class="formula">KOH</td>
+              <td>Base</td>
+              <td>56.11</td>
+              <td>Solid</td>
+              <td>360.0 °C</td>
+              <td>1327.0 °C</td>
+              <td>13.0</td>
+              <td><span class="badge badge-basic">Basic</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Electrolyte and liquid soap</td>
+            </tr>
+            
+
+            <tr data-category="Base" data-hazard="High" data-state="Gas">
+              <td>10</td>
+              <td><strong>Ammonia</strong></td>
+              <td class="formula">NH3</td>
+              <td>Base</td>
+              <td>17.03</td>
+              <td>Gas</td>
+              <td>-77.7 °C</td>
+              <td>-33.3 °C</td>
+              <td>11.1</td>
+              <td><span class="badge badge-basic">Basic</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Fertilizers and cleaning solutions</td>
+            </tr>
+            
+
+            <tr data-category="Base" data-hazard="Medium" data-state="Solid">
+              <td>11</td>
+              <td><strong>Calcium Hydroxide</strong></td>
+              <td class="formula">Ca(OH)2</td>
+              <td>Base</td>
+              <td>74.09</td>
+              <td>Solid</td>
+              <td>580.0 °C</td>
+              <td>—</td>
+              <td>12.4</td>
+              <td><span class="badge badge-basic">Basic</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Water treatment and mortar</td>
+            </tr>
+            
+
+            <tr data-category="Base" data-hazard="Medium" data-state="Solid">
+              <td>12</td>
+              <td><strong>Sodium Carbonate</strong></td>
+              <td class="formula">Na2CO3</td>
+              <td>Base</td>
+              <td>105.99</td>
+              <td>Solid</td>
+              <td>851.0 °C</td>
+              <td>1600.0 °C</td>
+              <td>11.6</td>
+              <td><span class="badge badge-basic">Basic</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Glass making and water softener</td>
+            </tr>
+            
+
+            <tr data-category="Salt" data-hazard="Low" data-state="Solid">
+              <td>13</td>
+              <td><strong>Sodium Chloride</strong></td>
+              <td class="formula">NaCl</td>
+              <td>Salt</td>
+              <td>58.44</td>
+              <td>Solid</td>
+              <td>801.0 °C</td>
+              <td>1465.0 °C</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Table salt and food preservation</td>
+            </tr>
+            
+
+            <tr data-category="Salt" data-hazard="Low" data-state="Solid">
+              <td>14</td>
+              <td><strong>Potassium Chloride</strong></td>
+              <td class="formula">KCl</td>
+              <td>Salt</td>
+              <td>74.55</td>
+              <td>Solid</td>
+              <td>770.0 °C</td>
+              <td>1420.0 °C</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Fertilizer and salt substitute</td>
+            </tr>
+            
+
+            <tr data-category="Salt" data-hazard="Medium" data-state="Solid">
+              <td>15</td>
+              <td><strong>Calcium Chloride</strong></td>
+              <td class="formula">CaCl2</td>
+              <td>Salt</td>
+              <td>110.98</td>
+              <td>Solid</td>
+              <td>772.0 °C</td>
+              <td>1935.0 °C</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">De-icing and desiccant</td>
+            </tr>
+            
+
+            <tr data-category="Salt" data-hazard="Low" data-state="Solid">
+              <td>16</td>
+              <td><strong>Sodium Sulfate</strong></td>
+              <td class="formula">Na2SO4</td>
+              <td>Salt</td>
+              <td>142.04</td>
+              <td>Solid</td>
+              <td>884.0 °C</td>
+              <td>1429.0 °C</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Detergents and paper pulping</td>
+            </tr>
+            
+
+            <tr data-category="Salt" data-hazard="Low" data-state="Solid">
+              <td>17</td>
+              <td><strong>Sodium Bicarbonate</strong></td>
+              <td class="formula">NaHCO3</td>
+              <td>Salt</td>
+              <td>84.01</td>
+              <td>Solid</td>
+              <td>50.0 °C</td>
+              <td>—</td>
+              <td>8.3</td>
+              <td><span class="badge badge-basic">Basic</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Baking soda and antacid</td>
+            </tr>
+            
+
+            <tr data-category="Salt" data-hazard="Medium" data-state="Solid">
+              <td>18</td>
+              <td><strong>Potassium Nitrate</strong></td>
+              <td class="formula">KNO3</td>
+              <td>Salt</td>
+              <td>101.10</td>
+              <td>Solid</td>
+              <td>334.0 °C</td>
+              <td>—</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Fertilizers and food curing</td>
+            </tr>
+            
+
+            <tr data-category="Salt" data-hazard="Medium" data-state="Solid">
+              <td>19</td>
+              <td><strong>Ammonium Chloride</strong></td>
+              <td class="formula">NH4Cl</td>
+              <td>Salt</td>
+              <td>53.49</td>
+              <td>Solid</td>
+              <td>338.0 °C</td>
+              <td>520.0 °C</td>
+              <td>5.1</td>
+              <td><span class="badge badge-acidic">Acidic</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Dry-cell batteries and flux</td>
+            </tr>
+            
+
+            <tr data-category="Salt" data-hazard="Low" data-state="Solid">
+              <td>20</td>
+              <td><strong>Calcium Carbonate</strong></td>
+              <td class="formula">CaCO3</td>
+              <td>Salt</td>
+              <td>100.09</td>
+              <td>Solid</td>
+              <td>825.0 °C</td>
+              <td>—</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Limestone and antacid tablets</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="High" data-state="Liquid">
+              <td>21</td>
+              <td><strong>Methanol</strong></td>
+              <td class="formula">CH3OH</td>
+              <td>Organic</td>
+              <td>32.04</td>
+              <td>Liquid</td>
+              <td>-97.6 °C</td>
+              <td>64.7 °C</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Fuel and industrial solvent</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="Medium" data-state="Liquid">
+              <td>22</td>
+              <td><strong>Ethanol</strong></td>
+              <td class="formula">C2H5OH</td>
+              <td>Organic</td>
+              <td>46.07</td>
+              <td>Liquid</td>
+              <td>-114.1 °C</td>
+              <td>78.4 °C</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Antiseptic and beverage alcohol</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="Medium" data-state="Liquid">
+              <td>23</td>
+              <td><strong>Acetone</strong></td>
+              <td class="formula">C3H6O</td>
+              <td>Organic</td>
+              <td>58.08</td>
+              <td>Liquid</td>
+              <td>-94.9 °C</td>
+              <td>56.1 °C</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Lab solvent and cleaner</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="High" data-state="Liquid">
+              <td>24</td>
+              <td><strong>Benzene</strong></td>
+              <td class="formula">C6H6</td>
+              <td>Organic</td>
+              <td>78.11</td>
+              <td>Liquid</td>
+              <td>5.5 °C</td>
+              <td>80.1 °C</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Industrial organic feedstock</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="High" data-state="Liquid">
+              <td>25</td>
+              <td><strong>Toluene</strong></td>
+              <td class="formula">C7H8</td>
+              <td>Organic</td>
+              <td>92.14</td>
+              <td>Liquid</td>
+              <td>-95.0 °C</td>
+              <td>110.6 °C</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Paint thinner and solvent</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="High" data-state="Liquid">
+              <td>26</td>
+              <td><strong>Chloroform</strong></td>
+              <td class="formula">CHCl3</td>
+              <td>Organic</td>
+              <td>119.38</td>
+              <td>Liquid</td>
+              <td>-63.5 °C</td>
+              <td>61.2 °C</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-high">High</span></td>
+              <td class="use-col">Laboratory extraction solvent</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="Low" data-state="Liquid">
+              <td>27</td>
+              <td><strong>Glycerol</strong></td>
+              <td class="formula">C3H8O3</td>
+              <td>Organic</td>
+              <td>92.09</td>
+              <td>Liquid</td>
+              <td>17.8 °C</td>
+              <td>290.0 °C</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Cosmetics and pharmaceuticals</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="Low" data-state="Solid">
+              <td>28</td>
+              <td><strong>Glucose</strong></td>
+              <td class="formula">C6H12O6</td>
+              <td>Organic</td>
+              <td>180.16</td>
+              <td>Solid</td>
+              <td>146.0 °C</td>
+              <td>—</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Cellular energy and food science</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="Low" data-state="Solid">
+              <td>29</td>
+              <td><strong>Sucrose</strong></td>
+              <td class="formula">C12H22O11</td>
+              <td>Organic</td>
+              <td>342.30</td>
+              <td>Solid</td>
+              <td>186.0 °C</td>
+              <td>—</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Table sugar and sweetener</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="Low" data-state="Solid">
+              <td>30</td>
+              <td><strong>Urea</strong></td>
+              <td class="formula">CH4N2O</td>
+              <td>Organic</td>
+              <td>60.06</td>
+              <td>Solid</td>
+              <td>133.0 °C</td>
+              <td>—</td>
+              <td>7.0</td>
+              <td><span class="badge badge-neutral">Neutral</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Nitrogen fertilizer and skin care</td>
+            </tr>
+            
+
+            <tr data-category="Organic" data-hazard="Medium" data-state="Gas">
+              <td>31</td>
+              <td><strong>Methane</strong></td>
+              <td class="formula">CH4</td>
+              <td>Organic</td>
+              <td>16.04</td>
+              <td>Gas</td>
+              <td>-182.5 °C</td>
+              <td>-161.5 °C</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Natural gas fuel</td>
+            </tr>
+            
+
+            <tr data-category="Inorganic" data-hazard="Medium" data-state="Liquid">
+              <td>32</td>
+              <td><strong>Hydrogen Peroxide</strong></td>
+              <td class="formula">H2O2</td>
+              <td>Inorganic</td>
+              <td>34.01</td>
+              <td>Liquid</td>
+              <td>-0.4 °C</td>
+              <td>150.2 °C</td>
+              <td>4.5</td>
+              <td><span class="badge badge-acidic">Acidic</span></td>
+              <td><span class="badge badge-medium">Medium</span></td>
+              <td class="use-col">Antiseptic and bleaching agent</td>
+            </tr>
+            
+
+            <tr data-category="Inorganic" data-hazard="Low" data-state="Gas">
+              <td>33</td>
+              <td><strong>Oxygen</strong></td>
+              <td class="formula">O2</td>
+              <td>Inorganic</td>
+              <td>32.00</td>
+              <td>Gas</td>
+              <td>-218.8 °C</td>
+              <td>-183.0 °C</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Respiration and combustion</td>
+            </tr>
+            
+
+            <tr data-category="Inorganic" data-hazard="Low" data-state="Gas">
+              <td>34</td>
+              <td><strong>Nitrogen</strong></td>
+              <td class="formula">N2</td>
+              <td>Inorganic</td>
+              <td>28.01</td>
+              <td>Gas</td>
+              <td>-210.0 °C</td>
+              <td>-195.8 °C</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Inert gas and ammonia synthesis</td>
+            </tr>
+            
+
+            <tr data-category="Inorganic" data-hazard="Low" data-state="Solid">
+              <td>35</td>
+              <td><strong>Iron(III) Oxide</strong></td>
+              <td class="formula">Fe2O3</td>
+              <td>Inorganic</td>
+              <td>159.69</td>
+              <td>Solid</td>
+              <td>1565.0 °C</td>
+              <td>—</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Pigment and iron smelting</td>
+            </tr>
+            
+
+            <tr data-category="Inorganic" data-hazard="Low" data-state="Solid">
+              <td>36</td>
+              <td><strong>Silicon Dioxide</strong></td>
+              <td class="formula">SiO2</td>
+              <td>Inorganic</td>
+              <td>60.08</td>
+              <td>Solid</td>
+              <td>1710.0 °C</td>
+              <td>2950.0 °C</td>
+              <td>—</td>
+              <td><span class="badge badge-neutral">N/A</span></td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td class="use-col">Glass and semiconductors</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      ChemData Analyzer &bull; Built with Python, SQLite (SQL), Pandas, NumPy, HTML &amp; CSS &bull; Nitin Agarwal
+    </footer>
+  </div>
+
+  <!-- Tiny filter script so you can search/filter the table right in the browser -->
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const hazardFilter = document.getElementById('hazardFilter');
+    const stateFilter = document.getElementById('stateFilter');
+    const rows = Array.from(document.querySelectorAll('#compoundsTable tbody tr'));
+    const visibleCount = document.getElementById('visible-count');
+
+    function applyFilters() {
+      const query = searchInput.value.toLowerCase().trim();
+      const cat = categoryFilter.value;
+      const haz = hazardFilter.value;
+      const state = stateFilter.value;
+      let shown = 0;
+
+      rows.forEach(row => {
+        const textMatch = row.textContent.toLowerCase().includes(query);
+        const catMatch = !cat || row.dataset.category === cat;
+        const hazMatch = !haz || row.dataset.hazard === haz;
+        const stateMatch = !state || row.dataset.state === state;
+        const show = textMatch && catMatch && hazMatch && stateMatch;
+        row.style.display = show ? '' : 'none';
+        if (show) shown++;
+      });
+
+      visibleCount.textContent = shown;
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    categoryFilter.addEventListener('change', applyFilters);
+    hazardFilter.addEventListener('change', applyFilters);
+    stateFilter.addEventListener('change', applyFilters);
+  </script>
+</body>
+</html>
